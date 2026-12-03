@@ -2,6 +2,9 @@ import { Header } from "./components/Header";
 import { HabitForm } from "./components/HabitForm";
 import { HabitList } from "./components/HabitList";
 import { HabitProvider } from "./context/HabitProvider";
+import { LoginPage } from "./components/LoginPage";
+import { SignUpPage } from "./components/SignUpPage";
+import { useAuth } from "./context/useAuth";
 import { addWeeks, eachDayOfInterval, endOfWeek, startOfWeek } from "date-fns";
 import { useState } from "react";
 import { Footer } from "./components/Footer";
@@ -9,7 +12,22 @@ import { Footer } from "./components/Footer";
 
 
 export default function App(){
+  const { user } = useAuth()
+  const [authView, setAuthView] = useState<"login" | "signup">("login")
   const [weekOffset, setWeekOffset] = useState(0)
+
+  if (!user) {
+    return (
+      <div className = "max-w-2xl mx-auto p-4 flex flex-col gap-4">
+        {authView === "login" ? (
+          <LoginPage onSwitchToSignUp={() => setAuthView("signup")} />
+        ) : (
+          <SignUpPage onSwitchToLogin={() => setAuthView("login")} />
+        )}
+        <Footer />
+      </div>
+    )
+  }
 
   const week = addWeeks(new Date(), weekOffset)
   const visibleDates = eachDayOfInterval({
@@ -19,7 +37,7 @@ export default function App(){
 
   return (
   <div className = "max-w-2xl mx-auto p-4 flex flex-col gap-4">
-      <HabitProvider>
+      <HabitProvider key={user.id} userId={user.id}>
       <Header visibleDates={visibleDates}
        onPrev={() => setWeekOffset(o => o - 1)}
        onNext={() => setWeekOffset(o => o + 1)} 
