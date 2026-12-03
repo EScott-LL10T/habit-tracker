@@ -1,5 +1,6 @@
 import { isToday, format } from "date-fns";
 import { useHabits } from "../context/useHabits";
+import { useAuth } from "../context/useAuth";
 import { Button } from "./Button";
 
 type HeaderProps = {
@@ -10,6 +11,7 @@ type HeaderProps = {
 
 export function Header({ visibleDates, onPrev, onNext }: HeaderProps){
   const {habits} = useHabits()
+  const {user, logout} = useAuth()
 
   const doneToday = habits.filter(h =>
     h.completions.some(c => isToday(c))
@@ -21,6 +23,12 @@ export function Header({ visibleDates, onPrev, onNext }: HeaderProps){
       <div className = "flex flex-col gap-1">
         <h1 className = "text-3xl font-bold">Habit Tracker</h1>
         <span className = "text-zinc-400 text-sm">{doneToday.length} / {habits.length} done today</span>
+        {user && (
+          <div className = "flex items-center gap-2 text-sm text-zinc-400">
+            <span>Signed in as {user.name}</span>
+            <Button variant="ghost-destructive" onClick={logout}>Log Out</Button>
+          </div>
+        )}
       </div>
       <div className = "flex flex-col gap-1 items-end"> 
         <span className = "text-zinc-400 text-sm">{dateRange}</span>
