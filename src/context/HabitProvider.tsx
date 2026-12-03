@@ -10,11 +10,12 @@ export type Habit = {
 }
 
 type HabitProviderProps = {
+    userId: string
     children: ReactNode
 }
 
-export function HabitProvider({children}: HabitProviderProps ) {
-    const [habits, setHabits] = useLocalStorage<Habit[]>("Habits",([]))
+export function HabitProvider({userId, children}: HabitProviderProps ) {
+    const [habits, setHabits] = useLocalStorage<Habit[]>(`Habits-${userId}`,([]))
     
     function addHabit(name: string){
         setHabits(curr => [...curr, { id: crypto.randomUUID(), name, completions: []}])
