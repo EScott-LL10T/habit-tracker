@@ -12,4 +12,12 @@ export default defineConfig({
   ],
   // Set the base path for git hub pages deployment
   base: "/habit-tracker",
+  server: {
+    proxy: {
+      "/api": {
+        target: "http://localhost:3000",
+        changeOrigin: true,
+      },
+    },
+  },
 })
