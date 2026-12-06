@@ -1,12 +1,12 @@
-const express = require("express");
-const healthRouter = require("./health");
+import { Router } from "express";
+import healthRouter from "./health.js";
+import authRouter from "./auth.js";
+import habitsRouter from "./habits.js";
 
-const router = express.Router();
+const router = Router();
 
 router.use("/health", healthRouter);
+router.use("/auth", authRouter);
+router.use("/habits", habitsRouter);
 
-// Future routes:
-// router.use("/auth", authRouter);
-// router.use("/habits", habitsRouter);
-
-module.exports = router;
+export default router;
