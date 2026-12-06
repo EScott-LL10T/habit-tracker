@@ -15,7 +15,8 @@ export default defineConfig({
   server: {
     proxy: {
       "/api": {
-        target: "http://localhost:3000",
+        // Must match PORT in habit-tracker-back-end/.env
+        target: "http://localhost:4000",
         changeOrigin: true,
       },
     },
