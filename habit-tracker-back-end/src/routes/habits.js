@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { requireAuth } from "../middleware/requireAuth.js";
 import {
   listHabits,
   createHabit,
@@ -9,7 +10,7 @@ import {
 
 const router = Router();
 
-// TODO: protect these routes with auth middleware once login is implemented.
+router.use(requireAuth);
 
 router.get("/", listHabits);
 router.post("/", createHabit);
