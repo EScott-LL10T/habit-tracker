@@ -3,9 +3,10 @@ import type { UserProfile } from "./AuthProvider"
 
 type AuthContextType = {
     user: UserProfile | null
+    isLoading: boolean
     login: (email: string, password: string) => Promise<void>
     signUp: (name: string, email: string, password: string) => Promise<void>
-    logout: () => void
+    logout: () => Promise<void>
 }
 
 export const AuthContext = createContext<AuthContextType | null>(null)

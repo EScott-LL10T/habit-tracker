@@ -12,9 +12,18 @@ import { Footer } from "./components/Footer";
 
 
 export default function App(){
-  const { user } = useAuth()
+  const { user, isLoading } = useAuth()
   const [authView, setAuthView] = useState<"login" | "signup">("login")
   const [weekOffset, setWeekOffset] = useState(0)
+
+  if (isLoading) {
+    return (
+      <div className="max-w-2xl mx-auto p-4 flex flex-col gap-4">
+        <p className="pt-12 text-center text-sm text-zinc-400">Loading...</p>
+        <Footer />
+      </div>
+    )
+  }
 
   if (!user) {
     return (
