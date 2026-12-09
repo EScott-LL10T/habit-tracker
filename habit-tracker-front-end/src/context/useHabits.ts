@@ -1,22 +1,21 @@
 import { createContext, useContext } from "react"
 import type { Habit } from "./HabitProvider"
 
-type Context = {
+type HabitContextType = {
     habits: Habit[]
-    addHabit: (name: string) => void
-    deleteHabit: (id: string) => void
-    toggleHabit: (id: string, date: Date) => void
+    isLoading: boolean
+    error: string | null
+    addHabit: (name: string) => Promise<void>
+    deleteHabit: (id: string) => Promise<void>
+    toggleHabit: (id: string, date: Date) => Promise<void>
 }
 
-export const HabitContext = createContext<null | Context>(null)
+export const HabitContext = createContext<HabitContextType | null>(null)
 
 export function useHabits() {
     const habitContext = useContext(HabitContext)
-    if (habitContext === null){
+    if (habitContext === null) {
         throw new Error("HabitContext is null")
     }
     return habitContext
 }
-
-
-
