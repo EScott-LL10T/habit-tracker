@@ -67,7 +67,7 @@ habit-tracker/
 - **Backend:** Node.js, Express 5, PostgreSQL 16 (Docker), `pg`, `jsonwebtoken`, `cookie-parser`, `cors`, `dotenv`, `nodemon`
 - **Testing:** `node:test`, `supertest` (runs against an isolated `TEST_DATABASE_URL`)
 - **Linting & Build:** ESLint, TypeScript (`tsc -b`), React Compiler (`babel-plugin-react-compiler`)
-- **Deployment:** Neon (PostgreSQL), Render (backend API), Cloudflare Pages (static frontend)
+- **Deployment:** Neon (PostgreSQL), Render (backend API), Cloudflare Workers (static frontend)
 
 ## Getting Started
 

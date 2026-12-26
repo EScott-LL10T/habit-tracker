@@ -10,7 +10,7 @@ export default defineConfig({
     babel({ presets: [reactCompilerPreset()] }),
     tailwindcss(),
   ],
-  // Serve from root for Cloudflare Pages / custom domain hosting
+  // Serve from root for Cloudflare Workers static assets / custom domain hosting
   base: "/",
   server: {
     proxy: {

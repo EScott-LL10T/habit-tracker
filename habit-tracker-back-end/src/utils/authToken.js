@@ -7,7 +7,7 @@ function cookieOptions() {
   return {
     httpOnly: true, // not readable from frontend JavaScript
     secure: config.isProduction || cookieSameSite === "none", // HTTPS required in production and for SameSite=None
-    // Defaults to "none" in production for cross-site hosting (e.g. *.pages.dev + *.onrender.com).
+    // Defaults to "none" in production for cross-site hosting (e.g. *.workers.dev + *.onrender.com).
     // Set COOKIE_SAME_SITE=lax when frontend (yourdomain.com) and backend (api.yourdomain.com) share a root domain.
     sameSite: cookieSameSite,
     path: "/",
