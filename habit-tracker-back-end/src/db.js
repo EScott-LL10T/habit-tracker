@@ -5,11 +5,24 @@ import { config } from "./config.js";
 // strings instead of JS Dates, so they aren't shifted by the server's timezone.
 pg.types.setTypeParser(pg.types.builtins.DATE, (value) => value);
 
+function shouldEnableDefaultSsl(connectionString) {
+  try {
+    const url = new URL(connectionString);
+    // If sslmode is specified (e.g. Neon's ?sslmode=require), let pg parse it directly.
+    if (url.searchParams.has("sslmode")) return false;
+    return config.isProduction && url.hostname !== "localhost" && url.hostname !== "127.0.0.1";
+  } catch {
+    return false;
+  }
+}
+
 export const pool = new pg.Pool({
   connectionString: config.databaseUrl,
+  ...(shouldEnableDefaultSsl(config.databaseUrl) ? { ssl: true } : {}),
   max: 10,
   idleTimeoutMillis: 30_000,
-  connectionTimeoutMillis: 5_000,
+  // 10s accommodates Neon free-tier scale-to-zero compute cold starts.
+  connectionTimeoutMillis: 10_000,
 });
 
 // An idle client erroring (e.g. the database restarting) must not crash the server.

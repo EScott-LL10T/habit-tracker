@@ -3,17 +3,17 @@ import app from "./app.js";
 import { checkDatabaseConnection, closePool } from "./db.js";
 
 const server = app.listen(config.port, () => {
-  console.log(`Server listening on http://localhost:${config.port}`);
+  console.log(`Server listening on port ${config.port}`);
 });
 
 checkDatabaseConnection()
   .then(() => console.log("Connected to PostgreSQL"))
   .catch((err) => {
     // Keep the server running so /api/health can report the problem.
-    console.error(
-      "Could not connect to PostgreSQL. Is the Docker container running? (docker compose up -d)\n",
-      err.message
-    );
+    const hint = config.isProduction
+      ? "Check DATABASE_URL and database availability."
+      : "Is the Docker container running? (docker compose up -d)";
+    console.error(`Could not connect to PostgreSQL. ${hint}\n`, err.message);
   });
 
 function shutdown(signal) {

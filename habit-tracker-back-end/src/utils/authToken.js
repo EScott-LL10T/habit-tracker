@@ -1,15 +1,15 @@
 import jwt from "jsonwebtoken";
 import { config } from "../config.js";
 
-const { jwtSecret, tokenTtlSeconds, cookieName } = config.auth;
+const { jwtSecret, tokenTtlSeconds, cookieName, cookieSameSite } = config.auth;
 
 function cookieOptions() {
   return {
     httpOnly: true, // not readable from frontend JavaScript
-    secure: config.isProduction, // HTTPS only in production
-    // Production frontend (GitHub Pages) and backend will be on different sites,
-    // which requires SameSite=None. Locally the Vite proxy keeps them same-origin.
-    sameSite: config.isProduction ? "none" : "lax",
+    secure: config.isProduction || cookieSameSite === "none", // HTTPS required in production and for SameSite=None
+    // Defaults to "none" in production for cross-site hosting (e.g. *.pages.dev + *.onrender.com).
+    // Set COOKIE_SAME_SITE=lax when frontend (yourdomain.com) and backend (api.yourdomain.com) share a root domain.
+    sameSite: cookieSameSite,
     path: "/",
   };
 }

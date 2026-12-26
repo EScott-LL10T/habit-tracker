@@ -67,7 +67,7 @@ habit-tracker/
 - **Backend:** Node.js, Express 5, PostgreSQL 16 (Docker), `pg`, `jsonwebtoken`, `cookie-parser`, `cors`, `dotenv`, `nodemon`
 - **Testing:** `node:test`, `supertest` (runs against an isolated `TEST_DATABASE_URL`)
 - **Linting & Build:** ESLint, TypeScript (`tsc -b`), React Compiler (`babel-plugin-react-compiler`)
-- **Deployment:** GitHub Pages (`gh-pages`)
+- **Deployment:** Neon (PostgreSQL), Render (backend API), Cloudflare Pages (static frontend)
 
 ## Getting Started
 
@@ -110,6 +110,7 @@ The frontend runs on `http://localhost:5173` and proxies `/api/*` requests to th
 | --- | --- |
 | `npm run dev` / `npm run devStart` | Start the backend with `nodemon` auto-reload |
 | `npm start` | Start the backend with `node` |
+| `npm run db:init` | Apply `schema.sql` to `DATABASE_URL` (idempotent) |
 | `npm test` | Run API integration tests against `TEST_DATABASE_URL` |
 
 #### Frontend (`habit-tracker-front-end/`)
@@ -119,4 +120,3 @@ The frontend runs on `http://localhost:5173` and proxies `/api/*` requests to th
 | `npm run build` | Type-check and build for production |
 | `npm run preview` | Preview the production build locally |
 | `npm run lint` | Run ESLint across the frontend |
-| `npm run deploy` | Build and deploy `dist/` to GitHub Pages |
